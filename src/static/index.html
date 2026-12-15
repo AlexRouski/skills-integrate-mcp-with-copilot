@@ -13,6 +13,70 @@
     </header>
 
     <main>
+      <section id="account-container">
+        <h3>Your Account</h3>
+        <p id="account-status">Loading account...</p>
+        <form id="auth-form" class="hidden">
+          <div class="form-group">
+            <label for="account-email">Email:</label>
+            <input id="account-email" type="email" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="account-password">Password (at least 8 characters):</label>
+            <input
+              id="account-password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="128"
+              required
+            />
+          </div>
+          <div id="role-group" class="form-group">
+            <label for="account-role">Account type:</label>
+            <select id="account-role">
+              <option value="participant">Participant</option>
+              <option value="organizer">Organizer</option>
+            </select>
+          </div>
+          <div id="organizer-code-group" class="form-group hidden">
+            <label for="organizer-code">Organizer access code:</label>
+            <input id="organizer-code" type="password" autocomplete="off" />
+          </div>
+          <button id="auth-submit" type="submit">Create Account</button>
+        </form>
+        <button id="auth-mode-toggle" class="secondary-button hidden" type="button">
+          Already have an account? Sign in
+        </button>
+        <button id="logout-button" class="hidden" type="button">Sign Out</button>
+        <div id="auth-message" class="message hidden" role="status"></div>
+
+        <form id="activity-form" class="hidden">
+          <h4>Manage Your Activities</h4>
+          <div class="form-group">
+            <label for="activity-name">Activity name:</label>
+            <input id="activity-name" type="text" maxlength="100" required />
+          </div>
+          <div class="form-group">
+            <label for="activity-description">Description:</label>
+            <textarea id="activity-description" maxlength="1000" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="activity-schedule">Schedule:</label>
+            <input id="activity-schedule" type="text" maxlength="200" required />
+          </div>
+          <div class="form-group">
+            <label for="activity-capacity">Maximum participants:</label>
+            <input id="activity-capacity" type="number" min="1" max="500" required />
+          </div>
+          <button id="activity-submit" type="submit">Create Activity</button>
+          <button id="cancel-edit" class="secondary-button hidden" type="button">
+            Cancel Edit
+          </button>
+        </form>
+        <div id="activity-message" class="message hidden" role="status"></div>
+      </section>
+
       <section id="activities-container">
         <h3>Available Activities</h3>
         <div id="activities-list">
@@ -23,10 +87,17 @@
 
       <section id="signup-container">
         <h3>Sign Up for an Activity</h3>
-        <form id="signup-form">
+        <p id="signup-help">Sign in with a participant account to register.</p>
+        <form id="signup-form" class="hidden">
           <div class="form-group">
             <label for="email">Student Email:</label>
-            <input type="email" id="email" required placeholder="your-email@mergington.edu" />
+            <input
+              type="email"
+              id="email"
+              required
+              readonly
+              placeholder="your-email@mergington.edu"
+            />
           </div>
           <div class="form-group">
             <label for="activity">Select Activity:</label>
@@ -37,7 +108,7 @@
           </div>
           <button type="submit">Sign Up</button>
         </form>
-        <div id="message" class="hidden"></div>
+        <div id="message" class="message hidden" role="status"></div>
       </section>
     </main>
 
